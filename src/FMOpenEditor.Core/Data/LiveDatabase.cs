@@ -254,13 +254,14 @@ public sealed partial class LiveDatabase : IGameDatabase, IPatchJournal
     public bool CanWrite(EntityKind kind, string key) => Field(kind, key) is { ReadOnly: false };
 
     /// <summary>
-    /// Writing 0 to an entry found by position (award bonuses) takes it out, and the entries after it
-    /// move up. Those removals go after every other write of the save, the furthest entry first, so
-    /// each write still finds the entry it was made for.
+    /// Writing 0 to a list entry takes it out, and the entries after it move up, so an entry found by
+    /// position (award bonuses) or as the Nth match (a second nationality) could become another one.
+    /// Removals go after every other write of the save, the furthest entry first, so each write still
+    /// finds the entry it was made for.
     /// </summary>
     public int WriteOrder(Entity entity, string key, object? value) =>
-        Field(entity.Kind, key)?.Entry?.Index is { } index && (value is null || Values.ToDouble(value) == 0)
-            ? MaxEntries - index
+        Field(entity.Kind, key)?.ListEntry is { } entry && IsRemoval(value)
+            ? MaxEntries - (entry.Index ?? entry.Occurrence)
             : 0;
 
     public object? Read(Entity entity, string key)
@@ -294,7 +295,7 @@ public sealed partial class LiveDatabase : IGameDatabase, IPatchJournal
                    ?? throw new NotSupportedException($"{prop.Label} is empty for this record, so there is nothing to edit in place.");
         if (field.ListEntry is { } entry)
         {
-            WriteEntry(addr, field, entry, prop, value);
+            WriteEntry(entity.Address, addr, field, entry, prop, value);
             return;
         }
 
@@ -619,7 +620,7 @@ public sealed partial class LiveDatabase : IGameDatabase, IPatchJournal
             return ListElements(recordBase, field).Any(e => _memory.ReadBytes(e + at, field.ElementBytes).Any(b => b != 0));
         }
         if (FieldAddress(recordBase, field) is not { } addr) return null;
-        if (field.ListEntry is { } entry) return ReadEntry(addr, field, entry, kind);
+        if (field.ListEntry is { } entry) return ReadEntry(recordBase, addr, field, entry, kind);
         switch (field.Type)
         {
             case FieldType.FmDate:

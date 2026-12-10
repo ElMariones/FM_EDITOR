@@ -352,9 +352,10 @@ public sealed class MemberListDef
 
 /// <summary>
 /// One entry of a list of fixed-size entries (begin, end, capacity) at the field's offset, picked by a
-/// key: a contract's release clause is the clause whose kind is 0. Reading gives the entry's value,
-/// or null when there is none. Writing changes the value in place; writing null or 0 takes the entry
-/// out. A missing entry can't be added, as that would need room the list may not have.
+/// key: a contract's release clause is the clause whose kind is 0. Reading gives the entry's value
+/// (a number, or for an entityPtr field the record its pointer names), or null when there is none.
+/// Writing changes the value in place; writing null or 0 takes the entry out. A missing entry can't be
+/// added, as that would need room the list may not have.
 /// </summary>
 public sealed class ListEntryDef
 {
@@ -370,6 +371,22 @@ public sealed class ListEntryDef
     /// <summary>When set, the entry at this position (0 = first) whatever its key: for lists with no key, such as award bonuses.</summary>
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public int? Index { get; set; }
+
+    /// <summary>
+    /// Which of the entries whose key matches (0 = the first): a person's second nationality is the
+    /// second entry of nation type in their relation list.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public int Occurrence { get; set; }
+
+    /// <summary>
+    /// When set, the key is a pointer (8 bytes at <see cref="KeyOffset"/>; <see cref="KeyType"/> and
+    /// <see cref="Key"/> are ignored) that must equal the record's own address after these pointer hops.
+    /// An empty list means the record itself; ["0x60"] the record its +0x60 points at (a club's first
+    /// team, to find the club's row in a league table). Null hops leave the field empty.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<string>? KeyPath { get; set; }
 }
 
 /// <summary>How the game prices current ability at one position (see <see cref="GameDefinition.AbilityWeights"/>).</summary>

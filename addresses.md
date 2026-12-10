@@ -826,7 +826,7 @@ Award bonuses (Player of the Year, Top Goalscorer…) are a second list: contrac
 
 | Field | What's known / next step |
 |---|---|
-| Second nationality | Not a single pointer. Person+0x78 is a vector of mixed relation entries (nations, clubs, people); each entry holds a pointer at +0x0 and type bytes at +0xA and +0xB. The getter picks entries of one type. The editor's definition format has no way to say "the entry of type N" yet. |
+| Second nationality | Not a single pointer. Person+0x78 is a vector of mixed relation entries (nations, clubs, people); each entry holds a pointer at +0x0 and type bytes at +0xA and +0xB. The getter picks entries of one type. The definition format can now say this (`entry` with `keyOffset` `0xA`, a u16 `key` for both type bytes, `"occurrence": 1`, `entityPtr`); still needed: the entry size and the nation type's byte values. |
 | Weight | FM27 has no weight field. Body type (person−0x58, five named shapes) replaced it. |
 | Trained at club / nation | Lists (`Phgc`, `Phgn`), computed from the playing history. |
 | Banned | A list (`Pbnl`), not a flag. |
@@ -848,7 +848,7 @@ Award bonuses (Player of the Year, Top Goalscorer…) are a second list: contrac
 |---|---|
 | Maximum wage | Computed on request (`CMWE`), not stored. |
 | Kit colours | A list of kit records at [0x118]; each kit is its own record (`ktfl` in the schema). Not traced. |
-| League standing | Lives in the 267 `sicomps::LEAGUE_STAGE` objects, one row per team. Reading it needs a lookup by team, which the definition format cannot express yet. |
+| League standing | Lives in the 267 `sicomps::LEAGUE_STAGE` objects, one row per team. The definition format can now find a row by team (`entry` with `keyPath` to the club's first team); still needed: a pointer path from the club to its league stage's table, and the row layout. |
 | Team cohesion | Not among the field codes. |
 
 ### Competition and nation

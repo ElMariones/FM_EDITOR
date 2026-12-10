@@ -109,7 +109,13 @@ A `path` whose pointer is empty (no common name, no contract) makes the field re
 
 `"clause": "0x21"` reads one entry of a contract's bonus/clause list. `offset` points at the std::vector (end 8 bytes later) of 8-byte entries; the entry whose type byte (+6) is the clause number holds the value at `elementOffset`, as `type` (`i32` at 0x0 for money, `i16` at 0x4 for percent or count). -1 there, or no such entry, reads as empty. Writing 0 takes the entry out (the ones after it move up), so clearing a release clause never leaves a free one. A missing entry can't be added. `clause` is shorthand for the general form below.
 
-`"entry": { "stride": 8, "keyOffset": "0x6", "keyType": "u8", "key": 0, "valueOffset": "0x0", "noValue": -1 }` reads one entry of any list of fixed-size entries (begin, end, capacity at `offset`): the first whose key matches. `noValue` is the stored value that means none. Writing 0 removes the entry, and a missing one can't be added.
+`"entry": { "stride": 8, "keyOffset": "0x6", "keyType": "u8", "key": 0, "valueOffset": "0x0", "noValue": -1 }` reads one entry of any list of fixed-size entries (begin, end, capacity at `offset`): the first whose key matches. `noValue` is the stored value that means none. Writing 0 removes the entry, and a missing one can't be added. More ways to pick the entry:
+
+- `"occurrence": 1` takes the second entry whose key matches (0, the default, is the first). For example, a person's second nationality is the second nation-type entry of their relation list.
+- `"index": 2` takes the third entry whatever its key, for lists with no key (award bonuses).
+- `"keyPath": ["0x60"]` makes the key a pointer: the 8 bytes at `keyOffset` must equal the record's address after these pointer hops (`[]` means the record itself). `keyType` and `key` are then ignored. For example, a club's row in a league table is the row whose team pointer is the club's first team. If a hop is empty, the field reads as empty.
+
+With `"type": "entityPtr"` the entry's value is a link to another record: reading gives that record, writing another record stores its pointer, and writing none removes the entry. When one save removes an entry and changes another in the same list, the removals go last, the furthest entry first, so every change still lands on the entry it was made for.
 
 `"currencyPreferenceFile"` (under %LOCALAPPDATA%) and `"currencyPreferenceIds"` tell the editor which currency the game shows. The file holds a number; it is an index into the id list, which is a table in the game code (FM27: Pound first, Euro 7, Dollar 24). On connect the editor switches to that currency.
 
