@@ -1,0 +1,11 @@
+{
+  "name": "Youth intake boost",
+  "description": "The best youth facilities, junior coaching and youth recruitment, and the board treats youth as a top priority, for stronger youth intakes. Training and corporate facilities are left alone.",
+  "target": "Club", "category": "Clubs", "order": 3,
+  "actions": [
+    { "property": "Facilities.Youth", "value": 20 },
+    { "property": "Facilities.JuniorCoaching", "value": 20 },
+    { "property": "Facilities.YouthRecruitment", "value": 20 },
+    { "property": "YouthImportance", "value": 20 }
+  ]
+}

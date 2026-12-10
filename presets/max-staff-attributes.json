@@ -1,0 +1,10 @@
+{
+  "name": "Max staff attributes",
+  "description": "Sets every coaching, mental and knowledge attribute to 20: a world-class coach, scout and physio in one.",
+  "target": "Staff", "category": "Staff", "order": 1,
+  "actions": [
+    { "property": "Coach.*", "value": 20 },
+    { "property": "Mental.*", "value": 20 },
+    { "property": "Knowledge.*", "value": 20 }
+  ]
+}

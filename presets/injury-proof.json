@@ -1,0 +1,9 @@
+{
+  "name": "Injury-proof",
+  "description": "Injury proneness at its lowest and natural fitness at its highest, so they get hurt less and recover sooner. Only ever improves the two.",
+  "target": "Player", "category": "Players", "order": 15,
+  "actions": [
+    { "property": "Attr.InjuryProneness", "op": "AtMost", "value": 1 },
+    { "property": "Attr.NaturalFitness", "op": "AtLeast", "value": 20 }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Max hidden attributes",
+  "description": "The best hidden attributes and personality: consistent, big-game, professional and calm, with injury proneness, dirtiness and controversy at their lowest.",
+  "target": "Player", "category": "Players", "order": 13,
+  "actions": [
+    { "property": "Attr.Adaptability", "value": 20 },
+    { "property": "Attr.Ambition", "value": 20 },
+    { "property": "Attr.Consistency", "value": 20 },
+    { "property": "Attr.ImportantMatches", "value": 20 },
+    { "property": "Attr.Loyalty", "value": 20 },
+    { "property": "Attr.Pressure", "value": 20 },
+    { "property": "Attr.Professionalism", "value": 20 },
+    { "property": "Attr.Sportsmanship", "value": 20 },
+    { "property": "Attr.Temperament", "value": 20 },
+    { "property": "Attr.Versatility", "value": 20 },
+    { "property": "Attr.Controversy", "value": 1 },
+    { "property": "Attr.Dirtiness", "value": 1 },
+    { "property": "Attr.InjuryProneness", "value": 1 }
+  ]
+}

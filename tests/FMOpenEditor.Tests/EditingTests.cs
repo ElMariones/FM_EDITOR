@@ -292,6 +292,48 @@ public class EditingTests
     }
 
     [Fact]
+    public void Max_hidden_goalkeeping_and_injury_proof_presets_set_players()
+    {
+        using var s = NewSession();
+        var lib = new PresetLibrary(RepoFolder("presets"), Path.Combine(Path.GetTempPath(), "fmoe-none"));
+        var p = s.GetAll(EntityKind.Player)[0];
+        s.Set(p, "Attr.NaturalFitness", 5);
+
+        PresetEngine.Apply(s, lib.Presets.Single(x => x.Name == "Injury-proof"), [p]);
+        Assert.Equal(1, s.Read(p, "Attr.InjuryProneness"));
+        Assert.Equal(20, s.Read(p, "Attr.NaturalFitness"));
+
+        var hidden = PresetEngine.Apply(s, lib.Presets.Single(x => x.Name == "Max hidden attributes"), [p]);
+        Assert.Empty(hidden.Skipped);
+        Assert.Equal(20, s.Read(p, "Attr.Consistency"));
+        Assert.Equal(1, s.Read(p, "Attr.Dirtiness"));
+
+        var keeping = PresetEngine.Apply(s, lib.Presets.Single(x => x.Name == "Max goalkeeping"), [p]);
+        Assert.Empty(keeping.Skipped);
+        Assert.Equal(20, s.Read(p, "Attr.Reflexes"));
+        Assert.All(PropertyCatalog.GoalkeepingAttributes, a => Assert.Equal(20, s.Read(p, "Attr." + a.Replace(" ", ""))));
+    }
+
+    [Fact]
+    public void Youth_intake_and_staff_presets_cover_their_fields()
+    {
+        using var s = NewSession();
+        var lib = new PresetLibrary(RepoFolder("presets"), Path.Combine(Path.GetTempPath(), "fmoe-none"));
+        var club = s.GetAll(EntityKind.Club)[0];
+        var youth = PresetEngine.Apply(s, lib.Presets.Single(x => x.Name == "Youth intake boost"), [club]);
+        Assert.Empty(youth.Skipped);
+        Assert.Equal(20, s.Read(club, "Facilities.YouthRecruitment"));
+        Assert.Equal(20, s.Read(club, "YouthImportance"));
+
+        var coach = s.GetAll(EntityKind.Staff)[0];
+        var staff = PresetEngine.Apply(s, lib.Presets.Single(x => x.Name == "Max staff attributes"), [coach]);
+        Assert.Empty(staff.Skipped);
+        Assert.Equal(20, s.Read(coach, "Coach.Tactical"));
+        Assert.Equal(20, s.Read(coach, "Knowledge.JudgingPlayerPotential"));
+        Assert.Equal(20, s.Read(coach, "Mental.Motivating"));
+    }
+
+    [Fact]
     public void Remove_brexit_applies_to_uk_nations_without_a_selection()
     {
         using var s = NewSession();

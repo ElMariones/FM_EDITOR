@@ -1,0 +1,8 @@
+{
+  "name": "Max goalkeeping",
+  "description": "Sets every goalkeeping attribute to 20. Outfield attributes are left alone.",
+  "target": "Player", "category": "Players", "order": 14,
+  "actions": [
+    { "property": "Attr.*", "category": "Goalkeeping", "value": 20 }
+  ]
+}
