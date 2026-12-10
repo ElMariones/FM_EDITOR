@@ -253,6 +253,16 @@ public sealed partial class LiveDatabase : IGameDatabase, IPatchJournal
 
     public bool CanWrite(EntityKind kind, string key) => Field(kind, key) is { ReadOnly: false };
 
+    /// <summary>
+    /// Writing 0 to an entry found by position (award bonuses) takes it out, and the entries after it
+    /// move up. Those removals go after every other write of the save, the furthest entry first, so
+    /// each write still finds the entry it was made for.
+    /// </summary>
+    public int WriteOrder(Entity entity, string key, object? value) =>
+        Field(entity.Kind, key)?.Entry?.Index is { } index && (value is null || Values.ToDouble(value) == 0)
+            ? MaxEntries - index
+            : 0;
+
     public object? Read(Entity entity, string key)
     {
         var field = Field(entity.Kind, key) ?? throw new NotSupportedException($"{entity.Kind}.{key} is not mapped for {_def.Version}.");

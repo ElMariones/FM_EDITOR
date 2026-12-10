@@ -41,6 +41,12 @@ public interface IGameDatabase : IDisposable
     /// <summary>The game's per-position ability weights (see <see cref="Definitions.GameDefinition.AbilityWeights"/>), or null.</summary>
     IReadOnlyDictionary<string, Definitions.AbilityWeightsDef>? AbilityWeights => null;
 
+    /// <summary>
+    /// Where a write goes in a save that writes several values: lower first, equal ones in the order
+    /// they were made. A write that removes an entry other writes find by position goes last.
+    /// </summary>
+    int WriteOrder(Entity entity, string key, object? value) => 0;
+
     object? Read(Entity entity, string key);
     void Write(Entity entity, string key, object? value);
 

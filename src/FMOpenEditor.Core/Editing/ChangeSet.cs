@@ -51,7 +51,7 @@ public sealed class ChangeSet
         journal?.StartRecording();
         try
         {
-            foreach (var change in _pending.Values.ToList())
+            foreach (var change in _pending.Values.OrderBy(c => db.WriteOrder(c.Entity, c.Key, c.Value)).ToList())
             {
                 try
                 {

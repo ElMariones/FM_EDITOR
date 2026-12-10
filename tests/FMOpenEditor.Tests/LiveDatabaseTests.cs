@@ -1,5 +1,6 @@
 using FMOpenEditor.Core.Data;
 using FMOpenEditor.Core.Definitions;
+using FMOpenEditor.Core.Editing;
 using FMOpenEditor.Core.Memory;
 using FMOpenEditor.Core.Model;
 
@@ -100,6 +101,7 @@ public class LiveDatabaseTests
             ["Contract.AwardBonus1Award"] = new FieldDef { Offset = "0x0", Type = FieldType.EntityPtr, Path = ["0x50", "0x40"], Entry = new() { Stride = 16, Index = 0 } },
             ["Contract.AwardBonus1"] = new FieldDef { Offset = "0x0", Type = FieldType.I32, Path = ["0x50", "0x40"], Entry = new() { Stride = 16, Index = 0, ValueOffset = "0x8" } },
             ["Contract.AwardBonus2"] = new FieldDef { Offset = "0x0", Type = FieldType.I32, Path = ["0x50", "0x40"], Entry = new() { Stride = 16, Index = 1, ValueOffset = "0x8" } },
+            ["Contract.AwardBonus3"] = new FieldDef { Offset = "0x0", Type = FieldType.I32, Path = ["0x50", "0x40"], Entry = new() { Stride = 16, Index = 2, ValueOffset = "0x8" } },
         };
 
         var def = new GameDefinition
@@ -218,6 +220,37 @@ public class LiveDatabaseTests
         db.Write(ana, "Contract.AwardBonus1", 2500L);
         Assert.Equal(2500, m.ReadInt32(Heap + 0x6208));
         Assert.Equal(Heap + 0x2300, m.ReadPointer(Heap + 0x6200));   // the award is untouched
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Clearing_an_award_bonus_does_not_shift_other_edits_of_the_same_save(bool clearFirst)
+    {
+        var (m, db) = Build();
+        var ana = db.Find(EntityKind.Player, 1)!;
+        // Give Ana three award bonuses: 1967, 1000, 3000.
+        m.I64(Heap + 0x6108, Heap + 0x6230);
+        m.I64(Heap + 0x6210, Heap + 0x2300); m.I32(Heap + 0x6218, 1000);
+        m.I64(Heap + 0x6220, Heap + 0x2300); m.I32(Heap + 0x6228, 3000);
+
+        // Clear bonus 1 and raise bonus 2 in one save, staged in either order.
+        var changes = new ChangeSet();
+        if (clearFirst) changes.Stage(ana, "Contract.AwardBonus1", 1967L, 0L);
+        changes.Stage(ana, "Contract.AwardBonus2", 1000L, 1500L);
+        if (!clearFirst) changes.Stage(ana, "Contract.AwardBonus1", 1967L, 0L);
+        Assert.Empty(changes.Commit(db));
+
+        Assert.Equal(1500L, db.Read(ana, "Contract.AwardBonus1"));   // the old bonus 2, now first
+        Assert.Equal(3000L, db.Read(ana, "Contract.AwardBonus2"));   // bonus 3, untouched
+        Assert.Null(db.Read(ana, "Contract.AwardBonus3"));
+
+        // Clearing two in one save takes out the two meant, whatever the order.
+        var both = new ChangeSet();
+        both.Stage(ana, "Contract.AwardBonus1", 1500L, 0L);
+        both.Stage(ana, "Contract.AwardBonus2", 3000L, 0L);
+        Assert.Empty(both.Commit(db));
+        Assert.Null(db.Read(ana, "Contract.AwardBonus1"));
     }
 
     [Fact]
