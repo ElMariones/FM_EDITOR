@@ -24,7 +24,7 @@ PresetEngine / CustomActions, SearchEngine: work through EditorSession
 
 **Unsupported means hidden, not broken.** `IGameDatabase.Supports(kind, key)` drives what the UI shows. A partly mapped definition gives a partly featured editor. Presets skip unmapped fields and report them.
 
-**Edits are staged.** `EditorSession.Set` coerces and clamps the value, then stages it in the `ChangeSet`. Nothing touches the game until *Save changes*, which writes every pending edit and records the batch so it can be undone. *Save instantly* commits each edit straight away.
+**Edits are staged.** `EditorSession.Set` coerces and clamps the value, then stages it in the `ChangeSet`. Nothing touches the game until *Save changes*, which writes every pending edit and records the batch so it can be undone. Edits are written in the order they were made, except that `IGameDatabase.WriteOrder` can push some to the end: the live database puts removals of list entries last, so the other edits still find their entries. *Save instantly* commits each edit straight away.
 
 **Freeze / only-up** is a watch list polled every 2 seconds. Freeze rewrites any change the game makes; only-up keeps increases and rewrites decreases. A pending user edit always wins over a watch.
 
@@ -63,5 +63,5 @@ The visual language (themes, glass, motion, the mascot) is described in [DESIGN.
 
 ## Testing
 
-- `tests/FMOpenEditor.Tests`: Core logic. `LiveDatabaseTests` builds a fake game image in memory (module with a signature, people and club tables) and checks the definition-driven reader finds and edits everything. `EditingTests` covers staging, undo, presets, search, mass edit, freeze, and validates every shipped preset and definition.
+- `tests/FMOpenEditor.Tests`: Core logic. `LiveDatabaseTests` builds a fake game image in memory (module with a signature, people and club tables) and checks the definition-driven reader finds and edits everything. `ListEntryTests` covers list entries picked as the Nth of a type or keyed by a record (a second nationality, a league table row). `EditingTests` covers staging, undo, presets, search, mass edit, freeze, and validates every shipped preset and definition.
 - `tests/FMOpenEditor.UiTests`: headless Avalonia tests that drive the real main window. Set `SCREENSHOTS=1` to capture the demo save into `docs/screenshots/demo`. `LiveScreenshotTests` captures the README screenshots from a running game (`LIVE_SCREENSHOTS=1`), read-only, in both themes. `PictureTests` generates a graphics pack on disk and checks pictures appear where the pack has them and collapse where it doesn't. `BRAND=1` regenerates the app icon from the mascot drawing.

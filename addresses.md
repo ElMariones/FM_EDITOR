@@ -831,7 +831,7 @@ Award bonuses (Player of the Year, Top Goalscorer…) are a second list: contrac
 | Trained at club / nation | Lists (`Phgc`, `Phgn`), computed from the playing history. |
 | Banned | A list (`Pbnl`), not a flag. |
 | Retired from international football | The international data block at [−0x168]: date at +0x28, flag byte at +0x34. The flag's bit is not known. |
-| Squad status (agreed playing time) | Not mapped. Contract +0x54 holds the agreed status (1 Star Player, 2 Important Player, 3 Regular Starter, 4 Squad Player, 5 Impact Sub, 7 Fringe Player, 9 Emergency Backup, 11 / 13 Youngster, 15 First-Choice Goalkeeper, 16 Cup Goalkeeper, 20 Backup, 22 Surplus to Requirements; 10, 14, 17, 21 unnamed). FM's Agreed Playing Time button writes +0x54, the previous value at +0x55 and a date at +0xB4, but writing +0x54 alone changes nothing in game, even after a day: the button also changes a second place, not found yet. +0x56 looks like the actual playing time. |
+| Squad status (agreed playing time): editing | Read and searched from contract +0x54 (see *More of the contract*), but writing it there alone doesn't change the game. Contract +0x54 holds the agreed status (1 Star Player, 2 Important Player, 3 Regular Starter, 4 Squad Player, 5 Impact Sub, 7 Fringe Player, 9 Emergency Backup, 11 / 13 Youngster, 15 First-Choice Goalkeeper, 16 Cup Goalkeeper, 20 Backup, 22 Surplus to Requirements; 10, 14, 17, 21 unnamed). FM's Agreed Playing Time button writes +0x54, the previous value at +0x55 and a date at +0xB4, but writing +0x54 alone changes nothing in game, even after a day: the button also changes a second place, not found yet. +0x56 looks like the actual playing time. |
 | Contract happiness, future transfer | Not traced. |
 
 ### Staff

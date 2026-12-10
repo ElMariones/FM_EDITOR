@@ -59,23 +59,25 @@ Open it next to the game, change what you like, save, and keep playing.
 
 ### Edit any player, live
 
-Every attribute, current and potential ability, positions, reputation, condition, morale, contract and more. Changes wait as **pending** until you press **Save changes**, and **Undo last save** takes them back. Tick **Save instantly** to skip the waiting.
+Every attribute, current and potential ability, positions, reputation, condition, morale, contract and more. The **Attributes** tab shows technical, mental and physical side by side: pick a position and role, and the role's key attributes light up green and its preferable ones blue, like in the game. The **Contract** tab lists the player's bonuses and clauses (appearance, goal and award bonuses, wage rises, release clauses…), and you can change the ones they have. Changes wait as **pending** until you press **Save changes**, and **Undo last save** takes them back. Tick **Save instantly** to skip the waiting.
 
 ![A preset staged on a player: the changed attributes glow amber until saved](docs/screenshots/player-editor.png)
 
 ### One-click presets
 
-**Heal**, **Inspire**, **Remove bans**, **Make WonderKid**, **Rich owner**, **Top facilities**, **Remove Brexit**, **Trained at current club**, **Release on a free**… Select one row or a hundred, and click. Presets are plain JSON files in [`presets/`](presets), so you can write your own and share them.
+**Heal**, **Inspire**, **Make WonderKid**, **Max hidden attributes**, **Injury-proof**, **Release on a free**, **Rich owner**, **Top facilities**, **Youth intake boost**, **Max staff attributes**… Select one row or a hundred, and click. Presets are plain JSON files in [`presets/`](presets), so you can write your own and share them.
+
+A preset skips the fields your game version doesn't have yet, and tells you which. In FM27, **Remove bans**, **Remove Brexit**, **Trained at current club** and **Trained in nation** are waiting on fields that aren't mapped yet.
 
 ### Find anyone
 
-Search by name, or open **Advanced search** and filter by any field: age, nationality, ability, contract expiry… Then **Mass edit** everyone in the result at once: set, add, multiply, raise to at least, lower to at most.
+Search by name, or open **Advanced search** and filter by any field: pick a category, then a field (age, nationality, ability, contract expiry…). Yes/no and list fields get a dropdown, and positions default to "plays there". Then **Mass edit** everyone in the result at once: set, add, multiply, raise to at least, lower to at most.
 
 ![Advanced search for players aged 19 or under](docs/screenshots/advanced-search.png)
 
 ### Run the club
 
-Balance, transfer and wage budgets, ticket prices, facilities, reputation, kits, stadium and league standing.
+Balance, transfer and wage budgets, ticket prices, facilities, youth recruitment, reputation, stadium, captains and transfer embargoes.
 
 | Finances | Squad |
 |---|---|
@@ -83,7 +85,7 @@ Balance, transfer and wage budgets, ticket prices, facilities, reputation, kits,
 
 ### The whole database, linked
 
-Players, staff, clubs, competitions, stadiums, awards, derbies, nations, cities, regions, languages, currencies, injuries and more: **17 record types and around 540 fields**.
+Players, staff, clubs, competitions, stadiums, awards, derbies, nations, cities, regions, languages, currencies, injuries and more: **18 record types and about 590 fields**.
 
 ![A competition and the clubs in it](docs/screenshots/competition.png)
 
@@ -94,7 +96,8 @@ Players, staff, clubs, competitions, stadiums, awards, derbies, nations, cities,
 - **Transfers**: move a player to any club, now or on a future date, with a fee (taken from the buyer and paid to the seller) and a new wage and contract. Right-click a player, or use the Transfer button on their page. Free agents can be signed too. The game's Career screen isn't updated: the current season shows under the new club, with no fee.
 - **Copy and paste stats**: copy one player's ability, attributes, positions and feet onto another with the two buttons on their page.
 - **Safe undo**: Undo last save puts back exactly what the save overwrote, and refuses if the game has changed those values since. If the game loads another save, the editor stops writing until you press Refresh.
-- **Nation rules**: EU free movement, work permits and non-EU limits.
+- **My club**: your own club, squad and staff at the top of the menu.
+- **Favorites**: star a player on their page to keep them on the Favorites page, between runs.
 - **Your faces and badges**: player faces, club badges, competition logos and flags from your own FM graphics folder. No pack? You just see names.
 - **Day and night themes**, or follow Windows.
 - **Your currency**: amounts show in euros, pounds or dollars, or any other currency in your save, at the save's own exchange rate.
@@ -106,7 +109,7 @@ Football Manager doesn't publish where it keeps its data in memory. Finding that
 
 FM OpenEditor's FM27 mapping was done with the help of Claude, working with me on my own machine against my own game.
 
-The result is the definition file [`definitions/fm27-27.0.1.json`](definitions/fm27-27.0.1.json): 18 record types and roughly 540 fields. Everything was reviewed and tested by hand, and every step is documented in [addresses.md](addresses.md) so anyone can check it or redo it after a patch. No data was copied from any other editor.
+The result is the definition file [`definitions/fm27-27.0.1.json`](definitions/fm27-27.0.1.json): 18 record types and about 590 fields. Everything was reviewed and tested by hand, and every step is documented in [addresses.md](addresses.md) so anyone can check it or redo it after a patch. Nothing was copied from closed-source editors. A few contract offsets came from the notes of the open-source [FMLibreEditor](https://github.com/tozmoz/FMLibreEditor) (GPL-3.0), were checked live, and are credited in addresses.md.
 
 > [!WARNING]
 > **Back up your save before editing**, and use it in **single-player** careers only. FM OpenEditor never touches your game files on disk; it only reads and writes the running game's memory, and only when you save.
